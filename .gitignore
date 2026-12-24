@@ -1,0 +1,34 @@
+# Local credentials
+.env
+.env.*
+!.env.example
+*.env
+*副本.env
+
+# Generated data and reports
+data/
+logs/
+reports/
+*.db
+*.sqlite
+*.sqlite3
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+.venv/
+venv/
+
+# Editor and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
