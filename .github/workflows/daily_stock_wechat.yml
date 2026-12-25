@@ -15,7 +15,7 @@ permissions:
 jobs:
   run-and-notify:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Checkout code
         uses: actions/checkout@v5
@@ -34,15 +34,15 @@ jobs:
       - name: Check required secrets
         env:
           WECHAT_WEBHOOK_URL: ${{ secrets.WECHAT_WEBHOOK_URL }}
-     #     STOCK_LIST: ${{ secrets.STOCK_LIST }}
+          STOCK_LIST: ${{ secrets.STOCK_LIST }}
         run: |
           test -n "$WECHAT_WEBHOOK_URL"
-      #    test -n "$STOCK_LIST"
+          test -n "$STOCK_LIST"
 
       - name: Run analysis and push WeChat
         env:
           WECHAT_WEBHOOK_URL: ${{ secrets.WECHAT_WEBHOOK_URL }}
-       #   STOCK_LIST: ${{ secrets.STOCK_LIST }}
+          STOCK_LIST: ${{ secrets.STOCK_LIST }}
       
           TZ: Asia/Shanghai
         run: |
