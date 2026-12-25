@@ -35,15 +35,21 @@ jobs:
         env:
           WECHAT_WEBHOOK_URL: ${{ secrets.WECHAT_WEBHOOK_URL }}
           STOCK_LIST: ${{ secrets.STOCK_LIST }}
+          WECHAT_PUSH_ENABLED: ${{ secrets.WECHAT_PUSH_ENABLED }}
+          WECHAT_PUSH_FULL_REPORT: ${{ secrets.WECHAT_PUSH_FULL_REPORT }}
         run: |
           test -n "$WECHAT_WEBHOOK_URL"
           test -n "$STOCK_LIST"
+          test -n "$WECHAT_PUSH_FULL_REPORT"
+          test -n "$WECHAT_PUSH_ENABLED"
 
       - name: Run analysis and push WeChat
         env:
           WECHAT_WEBHOOK_URL: ${{ secrets.WECHAT_WEBHOOK_URL }}
           STOCK_LIST: ${{ secrets.STOCK_LIST }}
-      
+          WECHAT_PUSH_ENABLED: ${{ secrets.WECHAT_PUSH_ENABLED }}
+          WECHAT_PUSH_FULL_REPORT: ${{ secrets.WECHAT_PUSH_FULL_REPORT }}
+   
           TZ: Asia/Shanghai
         run: |
           date -u
