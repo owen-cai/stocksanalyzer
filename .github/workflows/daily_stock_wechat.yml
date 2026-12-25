@@ -33,8 +33,8 @@ jobs:
 
       - name: Check required secrets
         env:
-          WECHAT_WEBHOOK_KEY: ${{ secrets.WECHAT_WEBHOOK_URL }}
-          LLM_API_KEY: ${{ secrets.STOCK_LIST }}
+          WECHAT_WEBHOOK_URL: ${{ secrets.WECHAT_WEBHOOK_URL }}
+          STOCK_LIST: ${{ secrets.STOCK_LIST }}
         run: |
           test -n "$WECHAT_WEBHOOK_URL"
           test -n "$STOCK_LIST"
