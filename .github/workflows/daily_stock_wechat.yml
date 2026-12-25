@@ -1,0 +1,50 @@
+name: Daily Stock Analysis (WeChat)
+
+on:
+  schedule:
+    - cron: "35 7 * * 1-5" # UTC 07:35 = UTC+8 15:35（周一至周五）
+  workflow_dispatch: {} # 支持网页手动点一下联调
+
+concurrency:
+  group: daily-stock-analysis-wechat
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  run-and-notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Check required secrets
+        env:
+          WECHAT_WEBHOOK_KEY: ${{ secrets.WECHAT_WEBHOOK_URL }}
+          LLM_API_KEY: ${{ secrets.STOCK_LIST }}
+        run: |
+          test -n "$WECHAT_WEBHOOK_URL"
+          test -n "$STOCK_LIST"
+
+      - name: Run analysis and push WeChat
+        env:
+          WECHAT_WEBHOOK_URL: ${{ secrets.WECHAT_WEBHOOK_URL }}
+          STOCK_LIST: ${{ secrets.STOCK_LIST }}
+      
+          TZ: Asia/Shanghai
+        run: |
+          date -u
+          python main.py
