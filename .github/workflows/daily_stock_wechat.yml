@@ -2,7 +2,7 @@ name: Daily Stock Analysis (WeChat)
 
 on:
   schedule:
-    - cron: "35 6 * * 1-5" # UTC 07:35 = UTC+8 15:35（周一至周五）
+    - cron: "35 6 * * 1-5" # UTC 06:35 = UTC+8 14:35（周一至周五）
   workflow_dispatch: {} # 支持网页手动点一下联调
 
 concurrency:
@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   run-and-notify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-latesSt
     timeout-minutes: 20
     steps:
       - name: Checkout code
